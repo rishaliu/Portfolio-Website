@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-theme-bg: #f8f5ff;
+  --color-theme-ink: #2d1b4d;
+  --color-theme-body: #4a3a61;
+  --color-theme-accent: #9333ea; /* Purple-600 */
+}
+
+@layer base {
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-theme-bg text-theme-body selection:bg-purple-100 selection:text-theme-ink;
+    background: radial-gradient(circle at 10% 20%, rgba(233, 213, 255, 0.6) 0%, rgba(245, 243, 255, 0.3) 90%), #fdfbff;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/40 backdrop-blur-xl border border-white/60 shadow-sm;
+  }
+
+  .glass-dark {
+    @apply bg-white/60 backdrop-blur-md border border-white/80 shadow-xs;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-theme-accent to-violet-600;
+  }
+
+  .bg-gradient-theme {
+    @apply bg-linear-to-br from-purple-100 via-white to-violet-100;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+}
